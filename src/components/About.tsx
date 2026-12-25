@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Code2,
@@ -88,51 +89,61 @@ export default function About() {
         {/* Main content */}
         <div className="grid items-center gap-8 lg:grid-cols-[0.62fr_1.38fr] xl:gap-12">
 
-          {/* Profile photo placeholder */}
-          <motion.div
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0, x: -25, scale: 0.98 }
-            }
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="group relative mx-auto w-full max-w-[330px]"
-          >
-            <div className="absolute -inset-2 rounded-[24px] bg-[#e9a34b]/[0.06] blur-xl transition-all duration-700 group-hover:bg-[#e9a34b]/[0.12]" />
+          
+{/* Profile photo with animated frame */}
+<motion.div
+  initial={reduceMotion ? false : { opacity: 0 }}
+  whileInView={{ opacity: 1 }}
+  viewport={{ once: true, amount: 0.25 }}
+  transition={{ duration: reduceMotion ? 0 : 0.8 }}
+  className="group relative mx-auto w-full max-w-[330px]"
+>
+  {/* Pulsing ambient glow */}
+  <motion.div
+    aria-hidden="true"
+    animate={
+      reduceMotion
+        ? {}
+        : {
+            opacity: [0.2, 0.8, 0.2],
+            scale: [0.96, 1.08, 0.96],
+          }
+    }
+    transition={{
+      duration: 3,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="absolute -inset-4 rounded-[28px] bg-[#e9a34b]/30 blur-2xl"
+  />
 
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] border border-[#383830] bg-gradient-to-br from-[#29251e] via-[#191a17] to-[#302318] transition-colors duration-500 group-hover:border-[#e9a34b]/50">
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                <motion.div
-                  animate={
-                    reduceMotion
-                      ? {}
-                      : { y: [0, -5, 0] }
-                  }
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="flex h-16 w-16 items-center justify-center rounded-full border border-[#e9a34b]/30 bg-[#e9a34b]/[0.08]"
-                >
-                  <Code2 size={28} className="text-[#e9a34b]" />
-                </motion.div>
+  {/* Rotating gradient frame */}
+  <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] p-[2px]">
+    <motion.div
+      aria-hidden="true"
+      animate={reduceMotion ? {} : { rotate: 360 }}
+      transition={{
+        duration: 5,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+      className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_230deg,#e9a34b_290deg,#fff0c2_315deg,#e9a34b_340deg,transparent_360deg)]"
+    />
 
-                <p className="text-sm font-medium text-[#d8d5cc]">
-                  Your photo goes here
-                </p>
+    {/* Photo */}
+    <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-[#191a17]">
+      <Image
+        src="/images/profile.webp"
+        alt="Rahul Walawalkar"
+        fill
+        priority
+        sizes="(max-width: 768px) 100vw, 330px"
+        className="object-cover"
+      />
+    </div>
+  </div>
+</motion.div>
 
-                <p className="text-xs text-[#8e8c82]">
-                  public/images/profile.png
-                </p>
-              </div>
-            </div>
-          </motion.div>
 
           {/* About content */}
           <div>

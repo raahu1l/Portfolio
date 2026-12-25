@@ -7,11 +7,11 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   ExternalLink,
-  FolderCode,
   Terminal,
   BriefcaseBusiness,
   FileCheck2,
   ShieldCheck,
+  Building2,
 } from "lucide-react";
 
 const projects = [
@@ -22,7 +22,7 @@ const projects = [
       "A Dockerized, scenario-based environment to practise Git workflows through a real terminal, with automated validation and isolated environments.",
     technologies: ["Next.js", "Node.js", "Docker", "xterm.js"],
     image: "/images/projects/git-workflow-simulator.png",
-    github: "",
+    github: "https://github.com/raahu1l/git-workflow-simulator",
     demo: "",
     icon: Terminal,
   },
@@ -33,7 +33,7 @@ const projects = [
       "A multi-agent AI system that analyses job opportunities, identifies skill gaps, and generates personalised learning roadmaps using live job data.",
     technologies: ["React", "Flask", "Groq", "Adzuna API"],
     image: "/images/projects/ai-job-navigator.png",
-    github: "",
+    github: "https://github.com/raahu1l/Ai-job-Navigator",
     demo: "",
     icon: BriefcaseBusiness,
   },
@@ -44,7 +44,7 @@ const projects = [
       "A release-note verification tool that compares release notes against actual code changes to identify inconsistencies and potential issues.",
     technologies: ["Next.js", "GitHub API", "TypeScript", "Diff Analysis"],
     image: "/images/projects/fineprint.png",
-    github: "",
+    github: "https://github.com/raahu1l/FinePrint",
     demo: "",
     icon: FileCheck2,
   },
@@ -55,21 +55,20 @@ const projects = [
       "A tool that analyses job and internship postings for suspicious patterns and warning signs to help identify potentially fraudulent opportunities.",
     technologies: ["React", "Flask", "Python", "Groq"],
     image: "/images/projects/scamcheck.png",
-    github: "",
+    github: "https://github.com/raahu1l/ScamCheck",
     demo: "",
     icon: ShieldCheck,
   },
   {
-    title: "Team Project",
-    category: "Collaborative Project",
+    title: "BORO",
+    category: "Community Platform",
     description:
-      "A collaborative project currently in development. More details will be added as the project progresses.",
-    technologies: ["Coming Soon"],
-    image: "",
-    github: "",
+      "A community space-sharing platform designed to make underused local spaces discoverable and bookable, with role-based workflows, transparent reservations, and a reliability-based accountability system.",
+    technologies: ["Node.js", "Express", "EJS", "Tailwind CSS"],
+    image: "/images/projects/boro.png",
+    github: "https://github.com/SAIRAJ41/BORO",
     demo: "",
-    icon: FolderCode,
-    placeholder: true,
+    icon: Building2,
   },
 ];
 
@@ -123,12 +122,6 @@ function ProjectVisual({
           <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[#e9a34b]/20 bg-[#191a17] text-[#e9a34b]">
             <Icon size={30} strokeWidth={1.4} />
           </div>
-
-          {project.placeholder && (
-            <span className="absolute bottom-4 text-xs text-[#a09f95]">
-              Project details coming soon
-            </span>
-          )}
         </div>
       )}
 
@@ -394,7 +387,7 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Mobile and tablet: existing cards */}
+        {/* Mobile and tablet: project cards */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
           {projects.map((project, index) => (
             <MobileProjectCard
