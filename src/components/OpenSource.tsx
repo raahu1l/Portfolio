@@ -11,6 +11,7 @@ import {
   GitPullRequest,
   ExternalLink,
 } from "lucide-react";
+import { useSectionViewed } from "../lib/analytics";
 
 const contributions = [
   {
@@ -51,6 +52,7 @@ const contributions = [
 ];
 
 export default function OpenSource() {
+  useSectionViewed("open-source");
   const shouldReduceMotion = useReducedMotion();
 
   return (

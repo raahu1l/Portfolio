@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Copy, Check, Mail } from "lucide-react";
+import { trackEvent, useSectionViewed } from "../lib/analytics";
 
 const EMAIL = "walawalkarrahul11@gmail.com";
 
@@ -39,6 +40,7 @@ function SocialIcon({ type }: { type: string }) {
 }
 
 export default function Contact() {
+  useSectionViewed("contact");
   const shouldReduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
@@ -55,6 +57,7 @@ export default function Contact() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
+      trackEvent("email_clicked", { destination: `mailto:${EMAIL}` });
       window.location.href = `mailto:${EMAIL}`;
     }
   };
@@ -118,12 +121,13 @@ export default function Contact() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={`mailto:${EMAIL}`}
+                  onClick={() => trackEvent("email_clicked", { destination: `mailto:${EMAIL}` })}
                   className="border-b border-[#e9a34b]/60 pb-1 text-base font-semibold text-[#f2f0e9] transition-colors hover:border-[#e9a34b] hover:text-[#e9a34b] sm:text-xl"
                 >
                   {EMAIL}
                 </a>
 
-                <a href={`mailto:${EMAIL}`} className={emailButtonClass}>
+                <a href={`mailto:${EMAIL}`} onClick={() => trackEvent("email_clicked", { destination: `mailto:${EMAIL}` })} className={emailButtonClass}>
                   <Mail size={10} />
                   <span className="!text-[9px]">EMAIL</span>
                   <ArrowUpRight size={10} />
@@ -181,7 +185,7 @@ export default function Contact() {
                     onClick={
                       disabled
                         ? (event) => event.preventDefault()
-                        : undefined
+                        : () => trackEvent(social.icon === "github" ? "github_clicked" : "linkedin_clicked", { destination: social.href })
                     }
                     className={`group flex items-center gap-4 rounded-xl border border-[#30312b] bg-[#191a17] p-4 transition-all duration-300 ${
                       disabled

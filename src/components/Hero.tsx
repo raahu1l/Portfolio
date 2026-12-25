@@ -10,6 +10,7 @@ import {
   Terminal,
   Atom,
 } from "lucide-react";
+import { useSectionViewed } from "../lib/analytics";
 
 const learningTopics = [
   { number: "01", label: "Cybersecurity", icon: ShieldCheck },
@@ -18,6 +19,7 @@ const learningTopics = [
 ];
 
 export default function Hero() {
+  useSectionViewed("home");
   const reduceMotion = useReducedMotion();
 
   const reveal = (delay: number) => ({

@@ -17,6 +17,7 @@ import {
   X,
   Wrench,
 } from "lucide-react";
+import { trackEvent } from "../lib/analytics";
 
 const navLinks = [
   { label: "Home", href: "home", icon: Code2 },
@@ -262,6 +263,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
+            onClick={() => trackEvent("github_clicked", { destination: "https://github.com/raahu1l" })}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.93 }}
             className="flex h-[35px] w-[35px] items-center justify-center rounded-full border border-[#292f3b] bg-[#1a1f29] text-[#cbd2df] transition-colors hover:border-[#438bc4] hover:text-[#55c4fa]"
@@ -274,6 +276,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
+            onClick={() => trackEvent("linkedin_clicked", { destination: "https://www.linkedin.com/in/rahul-walawalkar-ab9589385" })}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.93 }}
             className="flex h-[35px] w-[35px] items-center justify-center rounded-full border border-[#292f3b] bg-[#1a1f29] text-[#cbd2df] transition-colors hover:border-[#438bc4] hover:text-[#55c4fa]"
@@ -283,6 +286,7 @@ export default function Navbar() {
 
           <a
             href="/resume.pdf"
+            onClick={() => trackEvent("resume_clicked", { destination: "/resume.pdf" })}
             className="ml-1 flex items-center gap-2 rounded-[10px] border border-[#4d9ce9]/40 bg-gradient-to-b from-[#328fe4] to-[#286ed2] px-4 py-[9px] text-[12px] font-semibold text-white shadow-[0_3px_12px_rgba(38,119,214,0.2),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:from-[#49a6f4] hover:to-[#337de2]"
           >
             Resume
@@ -294,6 +298,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 xl:hidden">
           <a
             href="/resume.pdf"
+            onClick={() => trackEvent("resume_clicked", { destination: "/resume.pdf" })}
             className="rounded-lg border border-[#4d9ce9]/40 bg-[#2879d8] px-3 py-2 text-xs font-semibold text-white"
           >
             Resume
@@ -351,6 +356,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
+                  onClick={() => trackEvent("github_clicked", { destination: "https://github.com/raahu1l" })}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[#292f3b] bg-[#1a1f29] text-[#cbd2df] hover:text-[#55c4fa]"
                 >
                   <GithubIcon />
@@ -361,6 +367,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
+                  onClick={() => trackEvent("linkedin_clicked", { destination: "https://www.linkedin.com/in/rahul-walawalkar-ab9589385" })}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[#292f3b] bg-[#1a1f29] text-[#cbd2df] hover:text-[#55c4fa]"
                 >
                   <LinkedinIcon />

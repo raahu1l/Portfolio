@@ -9,6 +9,7 @@ import {
   FlaskConical,
   GitPullRequest,
 } from "lucide-react";
+import { useSectionViewed } from "../lib/analytics";
 
 const interests = [
   {
@@ -47,6 +48,7 @@ const paragraphVariants = {
 };
 
 export default function About() {
+  useSectionViewed("about");
   const reduceMotion = useReducedMotion();
 
   return (

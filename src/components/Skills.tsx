@@ -17,6 +17,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { useSectionViewed } from "../lib/analytics";
 
 const skillGroups = [
   {
@@ -77,6 +78,7 @@ const desktopPositions = [
 ] as const;
 
 export default function Skills() {
+  useSectionViewed("skills");
   const [activeCategory, setActiveCategory] = useState(0);
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(
     null

@@ -3,8 +3,10 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { GraduationCap } from "lucide-react";
+import { useSectionViewed } from "../lib/analytics";
 
 export default function Education() {
+  useSectionViewed("education");
   const reduceMotion = useReducedMotion();
 
   return (

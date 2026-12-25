@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Building2,
 } from "lucide-react";
+import { trackEvent, useSectionViewed } from "../lib/analytics";
 
 const projects = [
   {
@@ -149,7 +150,18 @@ function SourceCodeButton({ project }: { project: Project }) {
       target={enabled ? "_blank" : undefined}
       rel={enabled ? "noopener noreferrer" : undefined}
       aria-disabled={!enabled}
-      onClick={!enabled ? (event) => event.preventDefault() : undefined}
+      onClick={(event) => {
+        if (!enabled) {
+          event.preventDefault();
+          return;
+        }
+        trackEvent("project_github_clicked", {
+          project_name: project.title,
+          project_category: project.category,
+          link_type: "github",
+          destination: project.github,
+        });
+      }}
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-[11px] font-medium transition-colors ${
         enabled
           ? "border-[#3a3b34] text-[#f2f0e9] hover:border-[#e9a34b]/60 hover:text-[#e9a34b]"
@@ -237,6 +249,7 @@ function MobileProjectCard({
           <div className="mt-3">
             <a
               href={project.demo}
+              onClick={() => trackEvent("project_demo_clicked", { project_name: project.title, project_category: project.category, link_type: "demo", destination: project.demo })}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-[#e9a34b] px-3.5 py-2.5 text-xs font-semibold text-[#17130d] transition-colors hover:bg-[#f5b866]"
@@ -254,6 +267,7 @@ function MobileProjectCard({
 }
 
 export default function Projects() {
+  useSectionViewed("projects");
   const [activeIndex, setActiveIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
   const activeProject = projects[activeIndex];
@@ -283,7 +297,10 @@ export default function Projects() {
                 <button
                   key={project.title}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => {
+                    setActiveIndex(index);
+                    trackEvent("project_clicked", { project_name: project.title, project_category: project.category });
+                  }}
                   aria-pressed={selected}
                   className={`group relative flex w-full items-center justify-between gap-4 border-b border-[#30312b] px-4 py-6 text-left transition-colors duration-300 last:border-b-0 ${
                     selected
@@ -373,6 +390,7 @@ export default function Projects() {
                   <div className="mt-3">
                     <a
                       href={activeProject.demo}
+                      onClick={() => trackEvent("project_demo_clicked", { project_name: activeProject.title, project_category: activeProject.category, link_type: "demo", destination: activeProject.demo })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-lg bg-[#e9a34b] px-3.5 py-2.5 text-xs font-semibold text-[#17130d] transition-colors hover:bg-[#f5b866]"
