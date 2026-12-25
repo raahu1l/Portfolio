@@ -9,19 +9,23 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#30312b]">
-      <div className="mx-auto flex w-[min(1460px,calc(100%-48px))] flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex w-[min(1460px,calc(100%-48px))] flex-col gap-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:py-6">
 
         {/* Identity */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+          className="flex items-center gap-3"
         >
-          <p className="text-sm font-semibold tracking-tight text-[#f2f0e9]">
-            RW
-          </p>
-          <p className="mt-1 text-xs text-[#85847b]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#39382f] bg-[#191a17]">
+            <span className="font-mono text-xs font-bold tracking-tight text-[#e9a34b]">
+              RW
+            </span>
+          </div>
+
+          <p className="text-xs text-[#85847b]">
             Built with curiosity & code.
           </p>
         </motion.div>
@@ -35,11 +39,12 @@ export default function Footer() {
           <motion.a
             href="#home"
             aria-label="Back to top"
-            whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#30312b] text-[#a09f95] transition-colors hover:border-[#e9a34b]/50 hover:text-[#e9a34b]"
+            whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-[#30312b] px-2.5 font-mono text-[10px] font-medium tracking-wide text-[#a09f95] transition-colors hover:border-[#e9a34b]/50 hover:text-[#e9a34b]"
           >
-            <ArrowUp size={16} />
+            TOP
+            <ArrowUp size={12} />
           </motion.a>
         </div>
       </div>
