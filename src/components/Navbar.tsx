@@ -270,7 +270,7 @@ export default function Navbar() {
           </motion.a>
 
           <motion.a
-            href="YOUR_LINKEDIN_URL"
+            href="https://www.linkedin.com/in/rahul-walawalkar-ab9589385"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

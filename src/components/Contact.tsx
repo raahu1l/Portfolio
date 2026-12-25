@@ -17,7 +17,7 @@ const socials = [
   {
     label: "LinkedIn",
     description: "Experience, education & network",
-    href: "YOUR_LINKEDIN_URL",
+    href: "https://www.linkedin.com/in/rahul-walawalkar-ab9589385",
     icon: "linkedin",
   },
 ];
