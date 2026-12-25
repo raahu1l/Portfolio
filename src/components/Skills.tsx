@@ -2,7 +2,11 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import {
   Code2,
   Monitor,
@@ -54,100 +58,406 @@ const skillGroups = [
   },
 ];
 
+const branchPaths = [
+  "M 540 255 C 515 220 505 175 465 145",
+  "M 660 255 C 685 220 695 175 735 145",
+  "M 530 300 C 510 300 490 300 465 300",
+  "M 670 300 C 690 300 710 300 735 300",
+  "M 540 345 C 515 380 505 425 465 455",
+  "M 660 345 C 685 380 695 425 735 455",
+];
+
+const desktopPositions = [
+  { left: "7%", top: "20%", width: "31%", align: "right" },
+  { left: "63%", top: "20%", width: "30%", align: "left" },
+  { left: "6%", top: "50%", width: "32%", align: "right" },
+  { left: "63%", top: "50%", width: "31%", align: "left" },
+  { left: "7%", top: "80%", width: "31%", align: "right" },
+  { left: "63%", top: "80%", width: "30%", align: "left" },
+] as const;
+
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState(0);
+  const [hoveredCategory, setHoveredCategory] = useState<number | null>(
+    null
+  );
+
   const reduceMotion = useReducedMotion();
 
   const active = skillGroups[activeCategory];
   const ActiveIcon = active.icon;
 
   const changeCategory = (direction: number) => {
-    setActiveCategory((current) =>
-      (current + direction + skillGroups.length) % skillGroups.length
+    setActiveCategory(
+      (current) =>
+        (current + direction + skillGroups.length) % skillGroups.length
     );
   };
 
+  const highlightedCategory =
+    hoveredCategory ?? activeCategory;
+
   return (
-    <section id="skills" className="relative overflow-hidden py-8 sm:py-10">
-      <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-80 w-80 rounded-full bg-[#e9a34b]/[0.035] blur-[120px]" />
+    <section
+      id="skills"
+      className="relative overflow-hidden py-8 sm:py-10"
+    >
+      {/* Ambient background */}
+      <motion.div
+        aria-hidden="true"
+        animate={
+          reduceMotion
+            ? {}
+            : {
+                opacity: [0.3, 0.6, 0.3],
+                scale: [1, 1.1, 1],
+              }
+        }
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute -left-40 top-20 -z-10 h-80 w-80 rounded-full bg-[#e9a34b]/[0.045] blur-[120px]"
+      />
 
       <div className="mx-auto w-[min(1460px,calc(100%-48px))]">
 
         {/* Section heading */}
         <motion.p
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.65 }}
-          className="section-label mb-6"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.65,
+          }}
+          className="section-label mb-3"
         >
           03 / TECHNICAL SKILLS
         </motion.p>
 
-        {/* Desktop grid */}
-        <div className="hidden sm:grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {skillGroups.map((group, index) => {
-            const Icon = group.icon;
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.6,
+            delay: reduceMotion ? 0 : 0.08,
+          }}
+          className="mb-5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <h2 className="text-xl font-bold tracking-tight text-[#f2f0e9] sm:text-2xl">
+            My Engineering Stack
+          </h2>
 
-            return (
-              <motion.div
-                key={group.title}
-                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.55,
-                  delay: reduceMotion ? 0 : index * 0.07,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={reduceMotion ? {} : { y: -5 }}
-                className="group relative"
-              >
-                {/* Ambient card glow */}
-                <div className="absolute -inset-px rounded-[20px] bg-gradient-to-br from-[#e9a34b]/30 via-transparent to-[#e9a34b]/[0.08] opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100" />
+          <span className="hidden font-mono text-[10px] text-[#aaa89f] lg:block">
+            <span className="text-[#e9a34b]">●</span>{" "}
+            {skillGroups[highlightedCategory].skills[0]}
+            <span className="text-[#77796f]"> — Technology stack</span>
+          </span>
+        </motion.div>
 
-                <div className="relative h-full overflow-hidden rounded-[19px] border border-[#38372f] bg-gradient-to-br from-[#24241f] via-[#1c1d19] to-[#191a17] p-5 transition-all duration-500 group-hover:border-[#e9a34b]/50 group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.25)] sm:p-6">
+        {/* DESKTOP: Interactive radial diagram */}
+        <div className="relative hidden overflow-hidden sm:block">
 
-                  {/* Top accent */}
-                  <div className="absolute left-0 top-0 h-[2px] w-16 bg-gradient-to-r from-[#e9a34b] to-transparent transition-all duration-500 group-hover:w-full" />
+          {/* Technical grid background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.13]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(233,163,75,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(233,163,75,0.12) 1px, transparent 1px)",
+              backgroundSize: "42px 42px",
+              maskImage:
+                "radial-gradient(ellipse at center, black, transparent 85%)",
+            }}
+          />
 
-                  {/* Subtle background glow */}
-                  <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#e9a34b]/[0.045] blur-[65px] transition-all duration-500 group-hover:bg-[#e9a34b]/[0.11]" />
+          {/* Central ambient glow */}
+          <motion.div
+            aria-hidden="true"
+            animate={
+              reduceMotion
+                ? {}
+                : {
+                    opacity: [0.25, 0.5, 0.25],
+                    scale: [0.9, 1.1, 0.9],
+                  }
+            }
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e9a34b]/[0.10] blur-[75px]"
+          />
 
-                  <div className="relative">
-                    <div className="mb-6 flex items-center gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#e9a34b]/25 bg-gradient-to-br from-[#e9a34b]/20 to-[#e9a34b]/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-300 group-hover:border-[#e9a34b]/50 group-hover:shadow-[0_0_22px_rgba(233,163,75,0.12)]">
-                        <Icon
-                          size={22}
-                          strokeWidth={1.8}
-                          className="text-[#efb363] transition-transform duration-300 group-hover:scale-110"
-                        />
-                      </div>
+          <div className="relative mx-auto aspect-[1200/600] w-full max-w-[1200px]">
 
-                      <h3 className="text-base font-semibold text-[#f2f0e9] sm:text-lg">
-                        {group.title}
-                      </h3>
-                    </div>
+            {/* SVG connections */}
+            <svg
+              viewBox="0 0 1200 600"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+              aria-hidden="true"
+            >
+              {branchPaths.map((path, index) => {
+                const isActive = highlightedCategory === index;
 
-                    {/* Skill chips */}
-                    <div className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => (
-                        <motion.span
-                          key={skill}
-                          whileHover={reduceMotion ? {} : { y: -2 }}
-                          className="cursor-default rounded-lg border border-[#454238] bg-[#292820] px-3 py-2 text-xs font-medium text-[#d5d0c4] transition-all duration-200 hover:border-[#e9a34b]/55 hover:bg-[#3a3022] hover:text-[#f5c17e]"
-                        >
-                          {skill}
-                        </motion.span>
-                      ))}
-                    </div>
+                const endpointX =
+                  index % 2 === 0 ? 465 : 735;
+
+                const endpointY =
+                  index < 2
+                    ? 145
+                    : index < 4
+                      ? 300
+                      : 455;
+
+                return (
+                  <g key={index}>
+                    {/* Always-visible base connector */}
+                    <motion.path
+                      d={path}
+                      fill="none"
+                      stroke="#e9a34b"
+                      strokeWidth={1.3}
+                      strokeOpacity={0.45}
+                      strokeLinecap="round"
+                      initial={
+                        reduceMotion
+                          ? false
+                          : { pathLength: 0 }
+                      }
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: reduceMotion ? 0 : 1.1,
+                        delay: reduceMotion ? 0 : 0.25 + index * 0.1,
+                        ease: "easeInOut",
+                      }}
+                    />
+
+                    {/* Highlight overlay: never replaces base line */}
+                    <motion.path
+                      d={path}
+                      fill="none"
+                      stroke="#f5b866"
+                      strokeWidth={2}
+                      strokeOpacity={isActive ? 0.9 : 0}
+                      strokeLinecap="round"
+                      animate={{
+                        strokeOpacity: isActive ? 0.9 : 0,
+                      }}
+                      transition={{ duration: 0.2 }}
+                    />
+
+                    {/* Endpoint dot */}
+                    <motion.circle
+                      cx={endpointX}
+                      cy={endpointY}
+                      r={isActive ? 4 : 3}
+                      fill="#e9a34b"
+                      animate={{
+                        opacity: isActive ? 1 : 0.75,
+                        scale: isActive ? 1.15 : 1,
+                      }}
+                      transition={{ duration: 0.2 }}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* Category groups */}
+            {skillGroups.map((group, index) => {
+              const Icon = group.icon;
+              const isActive = highlightedCategory === index;
+              const position = desktopPositions[index];
+
+              return (
+                <motion.div
+                  key={group.title}
+                  initial={
+                    reduceMotion
+                      ? false
+                      : { opacity: 0, y: 12 }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.55,
+                    delay: reduceMotion ? 0 : 0.45 + index * 0.1,
+                  }}
+                  onMouseEnter={() => setHoveredCategory(index)}
+                  onMouseLeave={() => setHoveredCategory(null)}
+                  onFocus={() => setHoveredCategory(index)}
+                  onBlur={() => setHoveredCategory(null)}
+                  tabIndex={0}
+                  role="group"
+                  aria-label={`${group.title}: ${group.skills.join(", ")}`}
+                  style={{
+                    left: position.left,
+                    top: position.top,
+                    width: position.width,
+                    transform: "translateY(-50%)",
+                  }}
+                  className={`absolute z-10 cursor-default outline-none ${
+                    position.align === "right"
+                      ? "text-right"
+                      : "text-left"
+                  }`}
+                >
+                  <div
+                    className={`mb-3 flex items-center gap-2 ${
+                      position.align === "right"
+                        ? "justify-end"
+                        : "justify-start"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[9px] transition-colors ${
+                        isActive
+                          ? "text-[#e9a34b]"
+                          : "text-[#77796f]"
+                      }`}
+                    >
+                      0{index + 1}
+                    </span>
+
+                    <Icon
+                      size={14}
+                      strokeWidth={1.8}
+                      className={`transition-colors duration-300 ${
+                        isActive
+                          ? "text-[#e9a34b]"
+                          : "text-[#88867d]"
+                      }`}
+                    />
+
+                    <h3
+                      className={`text-sm font-semibold transition-colors duration-300 lg:text-base ${
+                        isActive
+                          ? "text-[#efb363]"
+                          : "text-[#c6c2b8]"
+                      }`}
+                    >
+                      {group.title}
+                    </h3>
                   </div>
-                </div>
+
+                  <div
+                    className={`flex flex-wrap gap-1.5 ${
+                      position.align === "right"
+                        ? "justify-end"
+                        : "justify-start"
+                    }`}
+                  >
+                    {group.skills.map((skill) => (
+                      <motion.span
+                        key={skill}
+                        animate={{
+                          borderColor: isActive
+                            ? "rgba(233,163,75,0.35)"
+                            : "rgba(69,66,56,0.3)",
+                          backgroundColor: isActive
+                            ? "rgba(233,163,75,0.09)"
+                            : "rgba(41,40,32,0.35)",
+                          color: isActive
+                            ? "#e9d5b4"
+                            : "#aaa89f",
+                        }}
+                        transition={{ duration: 0.25 }}
+                        whileHover={
+                          reduceMotion
+                            ? {}
+                            : { y: -2, scale: 1.04 }
+                        }
+                        className="rounded-full border px-2.5 py-1 text-[10px] font-medium sm:text-[11px]"
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
+
+            {/* Central node */}
+            <motion.div
+              initial={
+                reduceMotion
+                  ? false
+                  : {
+                      opacity: 0,
+                      scale: 0.7,
+                    }
+              }
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+              }}
+              viewport={{ once: true }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.8,
+                delay: reduceMotion ? 0 : 0.25,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center"
+            >
+              <motion.div
+                animate={
+                  reduceMotion
+                    ? {}
+                    : {
+                        scale: [1, 1.035, 1],
+                        boxShadow: [
+                          "0 0 20px rgba(233,163,75,0.08)",
+                          "0 0 38px rgba(233,163,75,0.18)",
+                          "0 0 20px rgba(233,163,75,0.08)",
+                        ],
+                      }
+                }
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative flex h-[100px] w-[100px] flex-col items-center justify-center rounded-full border border-[#e9a34b]/40 bg-[#211d16]/95 sm:h-[116px] sm:w-[116px]"
+              >
+                <Code2
+                  size={23}
+                  strokeWidth={1.7}
+                  className="mb-2 text-[#e9a34b]"
+                />
+
+                <span className="font-mono text-[10px] font-bold tracking-wide text-[#f2f0e9]">
+                  TECH STACK
+                </span>
               </motion.div>
-            );
-          })}
+
+              {/* Decorative rings */}
+              <motion.div
+                animate={
+                  reduceMotion ? {} : { rotate: 360 }
+                }
+                transition={{
+                  duration: 35,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="pointer-events-none absolute -inset-3 rounded-full border border-dashed border-[#e9a34b]/20"
+              />
+
+              <div className="pointer-events-none absolute -inset-6 rounded-full border border-[#e9a34b]/[0.08]" />
+            </motion.div>
+          </div>
         </div>
 
-        {/* Mobile category selector */}
+        {/* MOBILE: Original design unchanged */}
         <div className="sm:hidden">
           <div className="mb-5 flex items-center justify-between">
             <span className="text-[11px] font-medium uppercase tracking-[1.5px] text-[#88867d]">
@@ -175,7 +485,6 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* Swipeable category wheel */}
           <div className="-mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pb-3 scrollbar-none">
             {skillGroups.map((group, index) => {
               const Icon = group.icon;
@@ -202,22 +511,30 @@ export default function Skills() {
             })}
           </div>
 
-          {/* Active skills panel */}
           <div className="relative mt-3 min-h-[190px] overflow-hidden rounded-[20px] border border-[#49402e] bg-gradient-to-br from-[#28251e] via-[#1e1f1a] to-[#191a17] p-5">
             <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-[#e9a34b]/[0.09] blur-[65px]" />
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeCategory}
-                initial={reduceMotion ? false : { opacity: 0, x: 18 }}
+                initial={
+                  reduceMotion ? false : { opacity: 0, x: 18 }
+                }
                 animate={{ opacity: 1, x: 0 }}
-                exit={reduceMotion ? {} : { opacity: 0, x: -12 }}
-                transition={{ duration: reduceMotion ? 0 : 0.25 }}
+                exit={
+                  reduceMotion ? {} : { opacity: 0, x: -12 }
+                }
+                transition={{
+                  duration: reduceMotion ? 0 : 0.25,
+                }}
                 className="relative"
               >
                 <div className="mb-6 flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#e9a34b]/30 bg-[#e9a34b]/[0.12]">
-                    <ActiveIcon size={22} className="text-[#e9a34b]" />
+                    <ActiveIcon
+                      size={22}
+                      className="text-[#e9a34b]"
+                    />
                   </div>
 
                   <div>
@@ -244,7 +561,6 @@ export default function Skills() {
             </AnimatePresence>
           </div>
 
-          {/* Category position indicators */}
           <div className="mt-4 flex justify-center gap-1.5">
             {skillGroups.map((group, index) => (
               <button
