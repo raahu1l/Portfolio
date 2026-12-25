@@ -5,6 +5,7 @@ import About from "../components/About";
 import Education from "../components/Education";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
+import OpenSource from "../components/OpenSource";
 
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <Education />
       <Skills />
       <Projects />
+      <OpenSource />
     </main>
   );
 }
