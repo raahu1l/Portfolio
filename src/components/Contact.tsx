@@ -173,7 +173,7 @@ export default function Contact() {
 
             <div className="flex flex-col gap-3">
               {socials.map((social) => {
-                const disabled = social.href === "https://www.linkedin.com/in/rahul-walawalkar-ab9589385";
+                const disabled = !social.href;
 
                 return (
                   <a
